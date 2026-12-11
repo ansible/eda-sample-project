@@ -1,6 +1,8 @@
 ---
 # Kafka throughput benchmark — consumes events from a Kafka topic and
 # runs the Demo Job Template to measure realistic event-processing rate.
+# The job template name can be overridden with the 'job_template_name'
+# activation variable.
 - name: Kafka throughput benchmark
   hosts: all
   sources:
@@ -27,5 +29,5 @@
       condition: event.body is defined
       action:
         run_job_template:
-          name: Demo Job Template
+          name: "{{ job_template_name | default('Demo Job Template') }}"
           organization: Default
